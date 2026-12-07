@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+from app.schemas.emails import EmailCreate
 
 router = APIRouter()
 
@@ -13,3 +14,9 @@ def count_emails():
             "message": "Quantidade de emails cadastrados"
             }
 
+@router.post("/")
+def create_email(email: EmailCreate):
+    return{
+        "message": "E-mail Recebido com sucesso:",
+        "email": email
+    }
