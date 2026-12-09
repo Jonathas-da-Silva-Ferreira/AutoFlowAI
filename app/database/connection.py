@@ -8,8 +8,10 @@ def create_connection():
             host="localhost",
             user="root",
             password="admin4680",
-            database="autoflowai"
-        )
+            database="autoflowai",
+            connection_timeout=5,
+            use_pure=True
+    )
 
         if connection.is_connected():
             print("Conexão com MySQL realizada com sucesso!")
