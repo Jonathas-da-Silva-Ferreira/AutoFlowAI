@@ -47,11 +47,48 @@ def list_email():
 
 @router.get("/count")
 def count_emails():
-    return {
-        "total: ": 0,
-        "message": "Quantidade de emails cadastrados"
-    }
 
+    
+
+
+@router.get("/count")
+def count_emails():
+
+    connection = create_connection()
+
+    if connection is None:
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao conectar ao banco de dados"
+        )
+
+    cursor = None
+
+    try:
+        cursor = connection.cursor()
+
+        sql = "SELECT COUNT(*) FROM emails"
+
+        cursor.execute(sql)
+
+        total = cursor.fetchone()[0]
+
+        return {
+            "total": total,
+            "message": "Quantidade de emails cadastrados"
+        }
+
+    except Error as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Erro ao contar e-mails: {str(e)}"
+        )
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        connection.close()
 
 @router.post("/")
 def create_email(email: EmailCreate):
