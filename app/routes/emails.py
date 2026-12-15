@@ -44,12 +44,51 @@ def list_email():
             cursor.close()
 
         connection.close()
+        
 
-@router.get("/count")
-def count_emails():
+@router.get("/{email_id}")
+def get_email(email_id: int):
+
+    connection = create_connection()
+
+    if connection is None:
+        raise HTTPException(
+            status_code=500,
+            detail="Erro ao conectar ao banco de dados"
+        )
+
+    cursor = None
+
+    try:
+        cursor = connection.cursor(dictionary=True)
+
+        sql = "SELECT * FROM emails WHERE id = %s"
+
+        cursor.execute(sql, (email_id,))
+
+        email = cursor.fetchone()
+
+        if email is None:
+            raise HTTPException(
+                status_code=404,
+                detail="E-mail não encontrado"
+            )
+
+        return email
+
+    except Error as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Erro ao buscar e-mail: {str(e)}"
+        )
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        connection.close()
 
     
-
 
 @router.get("/count")
 def count_emails():
